@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DOM Example</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+
+  <h1 id="title">Hello</h1>
+  <p class="note">First note</p>
+  <p class="note">Second note</p>
+
+  <script>
+    // By ID — returns one element
+    let h = document.getElementById("title");
+    console.log(h.textContent); // "Hello"
+
+    // querySelector — returns FIRST match (CSS selector)
+    let first = document.querySelector(".note");
+    console.log(first.textContent); // "First note"
+
+    // querySelectorAll — returns ALL matches (NodeList)
+    let all = document.querySelectorAll(".note");
+    console.log(all.length); // 2
+  </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Types</title>
+</head>
+<body style="font-family:sans-serif;padding:24px; background:#f8f9fa">
+
+<h2>Check Data Types</h2>
+
+<button onclick="checkTypes()"
+style="padding: 8px 20px; background:#f7df1e;border:none;
+border-radius: 6px;cursor:pointer;font-weight:700;font-size:1rem">
+Click
+</button>
+
+<div id="output" style="margin-top:16px;line-height:2.2;font-size:0.95rem"></div>
+
+<script>
+function checkTypes() {
+
+    let name = "Aman";
+    let age = 22;
+    let isStudent = true;
+    let empty = null;
+    let colors = ["red", "green", "blue"];
+    let person = { name: "Aman", age: 22 };
+
+    const row = (label, val) =>
+        `<b>${label}</b> → <code>typeof</code> 
+        <b style="color:#e07b00">${typeof val}</b><br>`;
+
+    document.getElementById("output").innerHTML =
+        row("name", name) +
+        row("age", age) +
+        row("isStudent", isStudent) +
+        row("null", empty) +
+        row("colors[]", colors) +
+        row("person {}", person);
+}
+</script>
+<input id="pwd" type="password" placeholder="Password">
+<button onclick=" Password()">Submit</button>
+<p id="pwdMsg"></p>
+
+<script>
+  function checkPwd() {
+    let pwd = document.getElementById("pwd").value.trim();
+    let msg = document.getElementById("pwdMsg");
+
+    if (pwd === "") {
+      msg.textContent = "❌ Password required";
+      msg.style.color = "red";
+    } else {
+      msg.textContent = "✔ Password accepted";
+      msg.style.color = "green";
+    }
+  }
+</script>
+<ul id="taskList"></ul>
+
+<button onclick="addTask()">Add Task</button>
+<button onclick="removeTask()">Remove Last</button>
+
+<script>
+let n = 0;
+
+function addTask() {
+    // create <li>
+    let li = document.createElement("li");
+
+    // increment first
+    n++;
+
+    // set text
+    li.textContent = "Task " + n;
+
+    // append to list
+    document.getElementById("taskList").appendChild(li);
+}
+
+function removeTask() {
+    let list = document.getElementById("taskList");
+
+    // guard condition
+    if (!list.lastElementChild) {
+        console.log("List is empty!");
+        return;
+    }
+
+    // remove last item
+    list.lastElementChild.remove();
+
+    // decrement counter
+    if (n > 0) n--;
+}
+</script>
+<style>
+  body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f4f4f4;
+  }
+
+  img {
+      width: 150px;
+      margin: 20px;
+  }
+
+  button {
+      padding: 10px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: bold;
+  }
+
+  .on {
+      background: #22c55e;
+      color: white;
+  }
+
+  .off {
+      background: #ef4444;
+      color: white;
+  }
+</style>
+</head>
+
+<body>
+
+<h2>Bulb ON / OFF 💡</h2>
+
+<!-- Bulb Image -->
+<img id="bulb" src="https://www.w3schools.com/js/pic_bulboff.gif">
+
+<br>
+
+<!-- Buttons -->
+<button class="on" onclick="turnOn()">Turn ON</button>
+<button class="off" onclick="turnOff()">Turn OFF</button>
+
+<script>
+  function turnOn() {
+      document.getElementById("bulb").src =
+          "https://www.w3schools.com/js/pic_bulbon.gif";
+  }
+
+  function turnOff() {
+      document.getElementById("bulb").src =
+          "https://www.w3schools.com/js/pic_bulboff.gif";
+  }
+</script>
+<body style="font-family:sans-serif; padding:24px; background:#faf9fa">
+
+  <h2>Function Calculator</h2>
+
+  <input id="num" type="number" placeholder="Number 1"
+      style="padding:8px 12px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:130px;">
+
+  <input id="num2" type="number" placeholder="Number 2"
+      style="padding:8px 12px; border:1px solid #ccc; border-radius:6px; font-size:1rem; width:130px; margin-left:8px;">
+
+  <button onclick="calculate()"
+      style="margin-left:8px; padding:8px 18px; background:#f7df1e; border:none; border-radius:5px; cursor:pointer; font-weight:700; font-size:1rem;">
+      Add
+  </button>
+
+  <div id="output" style="margin-top:15px; font-size:1rem; line-height:2;"></div>
+
+  <script>
+      function add(a, b) {
+          return a + b;
+      }
+
+      function calculate() {
+          let a = Number(document.getElementById("num").value);
+          let b = Number(document.getElementById("num2").value);
+
+          if (isNaN(a) || isNaN(b)) {
+              document.getElementById("output").innerHTML =
+                  "<span style='color:red'>Please enter valid numbers.</span>";
+              return;
+          }
+
+          let result = add(a, b);
+
+          document.getElementById("output").innerHTML =
+              "<span style='color:#a87b60'>Result: " + result + "</span>";
+      }
+  </script>
+  
+
+
+
+</body>
+</html>
+

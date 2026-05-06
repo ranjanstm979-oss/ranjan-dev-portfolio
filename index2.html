@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Advanced To-Do</title>
+    <style>
+      body {
+        font-family: Arial;
+        background: linear-gradient(135deg, #1e3c72, #2a5298);
+        color: white;
+        text-align: center;
+      }
+
+      .container {
+        margin-top: 40px;
+      }
+
+      .input-box input {
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+      }
+
+      .input-box button {
+        padding: 10px;
+        background: #00ffcc;
+        border: none;
+        cursor: pointer;
+      }
+
+      ul {
+        padding: 0;
+      }
+
+      li {
+        list-style: none;
+        margin: 10px auto;
+        padding: 12px;
+        width: 250px;
+        background: white;
+        color: black;
+        border-radius: 8px;
+        cursor: grab;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        animation: fadeIn 0.4s ease;
+        transition: transform 0.2s ease, background 0.3s;
+      }
+
+      li:hover {
+        transform: scale(1.05);
+      }
+
+      .completed {
+        text-decoration: line-through;
+        background: #b2ffb2;
+      }
+
+      /* Add animation */
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Remove animation */
+      .remove {
+        animation: fadeOut 0.4s forwards;
+      }
+
+      @keyframes fadeOut {
+        to {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Smart To-Do List</h2>
+
+      <div class="input-box">
+        <input type="text" id="taskInput" placeholder="Enter task..." />
+        <button onclick="addTask()">Add</button>
+      </div>
+
+      <ul id="taskList"></ul>
+    </div>
+
+    <script>
+      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+      function saveTasks() {
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+      }
+
+      function addTask() {
+        let input = document.getElementById("taskInput");
+        let text = input.value.trim();
+
+        if (text === "") return;
+
+        tasks.push({ text, completed: false });
+        input.value = "";
+
+        saveTasks();
+        renderTasks();
+      }
+
+      function renderTasks() {
+        let list = document.getElementById("taskList");
+        list.innerHTML = "";
+
+        tasks.forEach((task, index) => {
+          let li = document.createElement("li");
+          li.draggable = true;
+
+          if (task.completed) li.classList.add("completed");
+
+          li.innerHTML = `
+      <span onclick="toggleTask(${index})">${task.text}</span>
+      <button onclick="deleteTask(${index}, this)">❌</button>
+    `;
+
+          // Drag events
+          li.addEventListener("dragstart", () => {
+            li.classList.add("dragging");
+            draggedIndex = index;
+          });
+
+          li.addEventListener("dragend", () => {
+            li.classList.remove("dragging");
+          });
+
+          list.appendChild(li);
+        });
+
+        addDragAndDrop();
+      }
+
+      function toggleTask(index) {
+        tasks[index].completed = !tasks[index].completed;
+        saveTasks();
+        renderTasks();
+      }
+
+      function deleteTask(index, btn) {
+        let li = btn.parentElement;
+        li.classList.add("remove");
+
+        setTimeout(() => {
+          tasks.splice(index, 1);
+          saveTasks();
+          renderTasks();
+        }, 400);
+      }
+
+      // Drag & Drop Logic
+      let draggedIndex = null;
+
+      function addDragAndDrop() {
+        const list = document.getElementById("taskList");
+        const items = list.querySelectorAll("li");
+
+        items.forEach((item, index) => {
+          item.addEventListener("dragover", (e) => {
+            e.preventDefault();
+          });
+
+          item.addEventListener("drop", () => {
+            let temp = tasks[draggedIndex];
+            item.addEventListener("drop", () => {
+            let temp = tasks[draggedIndex];
+            tasks[draggedIndex] = tasks[index];
+            tasks[index] = temp;
+
+            saveTasks();
+            renderTasks();
+          });
+        });
+      }
+
+      // Initial load
+      renderTasks();
+    </script>
+  </body>
+</html>
